@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Section -->
+        <div id="login-section">
+            <h2>Login to LMS</h2>
+            <form id="login-form">
+                <input type="text" id="username" placeholder="Enter Username" required><br>
+                <input type="password" id="password" placeholder="Enter Password" required><br>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+
+        <!-- Course List Section (Hidden by default) -->
+        <div id="course-section" style="display: none;">
+            <h2>Available Courses</h2>
+            <div class="course" onclick="viewCourse('HTML Basics')">
+                <h3>HTML Basics</h3>
+                <p>Learn the basics of HTML, the foundation of web development.</p>
+            </div>
+            <div class="course" onclick="viewCourse('CSS Fundamentals')">
+                <h3>CSS Fundamentals</h3>
+                <p>Understand how to style web pages using CSS.</p>
+            </div>
+            <div class="course" onclick="viewCourse('JavaScript Introduction')">
+                <h3>JavaScript Introduction</h3>
+                <p>Get started with programming using JavaScript.</p>
+            </div>
+        </div>
+
+        <!-- Course Detail Section (Hidden by default) -->
+        <div id="course-detail" style="display: none;">
+            <button onclick="backToCourses()">Back to Courses</button>
+            <h2 id="course-name"></h2>
+            <p id="course-description"></p>
+            <button>Start Course</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+// script.js
+
+// Dummy user data for login validation
+const users = {
+    'student': 'password123',
+    'instructor': 'admin123'
+};
+
+// Handle login form submission
+document.getElementById('login-form').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+
+    // Simple validation check
+    if (users[username] && users[username] === password) {
+        alert('Login successful!');
+        document.getElementById('login-section').style.display = 'none';
+        document.getElementById('course-section').style.display = 'block';
+    } else {
+        alert('Invalid username or password!');
+    }
+});
+
+// Handle course selection
+function viewCourse(courseName) {
+    const courseDetails = {
+        'HTML Basics': {
+            description: 'Learn the basics of HTML, the foundation of web development.'
+        },
+        'CSS Fundamentals': {
+            description: 'Understand how to style web pages using CSS.'
+        },
+        'JavaScript Introduction': {
+            description: 'Get started with programming using JavaScript.'
+        }
+    };
+
+    // Show course details
+    document.getElementById('course-name').innerText = courseName;
+    document.getElementById('course-description').innerText = courseDetails[courseName].description;
+    document.getElementById('course-section').style.display = 'none';
+    document.getElementById('course-detail').style.display = 'block';
+}
+
+// Back to course list
+function backToCourses() {
+    document.getElementById('course-section').style.display = 'block';
+    document.getElementById('course-detail').style.display = 'none';
+}
